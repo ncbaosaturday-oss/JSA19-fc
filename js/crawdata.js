@@ -22,15 +22,10 @@ function showListFilm(data) {
                 src="https://image.tmdb.org/t/p/w500${film.poster_path}" 
                 alt="${film.title}"
             >
-
             <h2>${film.title}</h2>
-
             <p>${film.overview}</p>
-
             <p>Ngày phát hành: ${film.release_date}</p>
-
             <p>⭐ Đánh giá: ${film.vote_average}</p>
-
             <p>Lượt đánh giá: ${film.vote_count}</p>
         </div>
     `;
