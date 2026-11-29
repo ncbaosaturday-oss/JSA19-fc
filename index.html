@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Hub - Đăng nhập & Khám phá phim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PHẦN 1: GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <div id="authSection" class="auth-body">
+        <div class="auth-container">
+            <!-- Form Đăng nhập -->
+            <div id="loginBox">
+                <h2>Đăng Nhập</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Tên đăng nhập</label>
+                        <input type="text" id="loginUsername" required placeholder="Nhập tên đăng nhập">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <input type="password" id="loginPassword" required placeholder="Nhập mật khẩu">
+                    </div>
+                    <p id="loginError" class="error-msg"></p>
+                    <button type="submit" class="btn-primary">Đăng nhập</button>
+                </form>
+                <p class="switch-auth">Chưa có tài khoản? <a href="#" id="showRegister">Đăng ký ngay</a></p>
+            </div>
+
+            <!-- Form Đăng ký (mặc định ẩn) -->
+            <div id="registerBox" class="hidden">
+                <h2>Đăng Ký Tài Khoản</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">Tên đăng nhập</label>
+                        <input type="text" id="regUsername" required placeholder="Tạo tên đăng nhập">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Mật khẩu</label>
+                        <input type="password" id="regPassword" required placeholder="Tạo mật khẩu">
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Nhập lại mật khẩu</label>
+                        <input type="password" id="regConfirmPassword" required placeholder="Xác nhận mật khẩu">
+                    </div>
+                    <p id="regError" class="error-msg"></p>
+                    <button type="submit" class="btn-primary">Đăng ký</button>
+                </form>
+                <p class="switch-auth">Đã có tài khoản? <a href="#" id="showLogin">Quay lại đăng nhập</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: GIAO DIỆN TRANG CHỦ PHIM (Mặc định ẩn cho đến khi đăng nhập) -->
+    <div id="homeSection" class="hidden">
+        <header class="navbar">
+            <div class="logo">🎬 MOVIE HUB</div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm tên phim...">
+                <button id="searchBtn">Tìm</button>
+            </div>
+            <div class="user-info">
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn" class="btn-logout">Đăng xuất</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <h2 id="sectionTitle">Phim Thịnh Hành</h2>
+            <div id="movieGrid" class="movie-grid"></div>
+        </main>
+
+        <!-- Modal xem chi tiết phim -->
+        <div id="movieModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeModal">&times;</span>
+                <div id="modalBody" class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
