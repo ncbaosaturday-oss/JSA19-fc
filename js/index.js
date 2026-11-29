@@ -1,6 +1,6 @@
 function register() {
     const username = document.getElementById('username');
-    const  email  = document.getElementById('email');
+    const email = document.getElementById('email');
     const password = document.getElementById('password');
 
     // Simple validation
@@ -9,6 +9,9 @@ function register() {
         username.style.borderColor = 'red';
         email.style.borderColor = 'red';
         password.style.borderColor = 'red';
+    }
+    else if (!validateEmail(email.value)) {
+        alert('Email không hợp lệ!');
     }
     else {
         alert('Đăng ký thành công!');
@@ -29,7 +32,7 @@ function register() {
 
 function login() {
     const username = document.getElementById('username');
-    const password = document.getElementById('password');   
+    const password = document.getElementById('password');
     let storedUserData = localStorage.getItem('userData');
 
     if (storedUserData) {
@@ -43,4 +46,9 @@ function login() {
     } else {
         alert('Người dùng không tồn tại!');
     }
+}
+// Hàm validate email
+function validateEmail(email) {
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return regex.test(email);
 }
