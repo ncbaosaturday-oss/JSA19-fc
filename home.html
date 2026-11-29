@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Remote Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0B1120;
+      color: #F8FAFC;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1E293B;
+      padding: 16px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1D5BFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      max-width: 420px;
+    }
+    .search-bar input {
+      flex: 1;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar input:focus { border-color: #1D5BFF; }
+    .search-bar button {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      border: none;
+      background: #1D5BFF;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .user-name { color: #CBD5E1; font-weight: 500; }
+    .btn-logout {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: transparent;
+      color: #F87171;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-logout:hover { background: rgba(248, 113, 113, 0.12); }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid #1E293B;
+      background: #1E293B;
+      color: #94A3B8;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #1D5BFF;
+      border-color: #1D5BFF;
+      color: #ffffff;
+    }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 22px;
+    }
+    .movie-card {
+      background: #1E293B;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: #1D5BFF;
+    }
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: #0F172A;
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rating-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #FACC15;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .movie-info {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .movie-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .movie-meta {
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+    .status-msg {
+      text-align: center;
+      padding: 60px 20px;
+      color: #94A3B8;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M7 4h6.5a4.5 4.5 0 0 1 3.18 7.68L19.5 20h-3.6l-2.4-7H10v7H7V4zm3 3v3h3.5a1.5 1.5 0 0 0 0-3H10z"/></svg>
+      </div>
+      <span>Remote Movie</span>
+    </div>
+
+    <form class="search-bar" id="searchForm">
+      <input type="text" id="searchInput" placeholder="Tìm kiếm tên phim..." />
+      <button type="submit">Tìm</button>
+    </form>
+
+    <div class="user-actions">
+      <span class="user-name" id="welcomeUser">Xin chào!</span>
+      <button class="btn-logout" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <h2 id="sectionTitle" style="font-size: 20px;">Phim Phổ Biến</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-category="popular" data-title="Phim Phổ Biến">Phổ biến</button>
+        <button class="tab-btn" data-category="top_rated" data-title="Đánh Giá Cao Nhất">Đánh giá cao</button>
+        <button class="tab-btn" data-category="upcoming" data-title="Sắp Chiếu">Sắp chiếu</button>
+      </div>
+    </div>
+
+    <div id="statusMsg" class="status-msg">Đang tải danh sách phim...</div>
+    <div id="movieGrid" class="movie-grid"></div>
+  </div>
+
+  <script>
+    const SESSION_KEY = 'movie_app_session';
+    const API_KEY = '7ed08af517d451b8625b5ab427593623';
+    const BASE_URL = 'https://api.themoviedb.org/3';
+    const IMG_URL = 'https://image.tmdb.org/t/p/w500';
+
+    // Bắt buộc kiểm tra phiên đăng nhập: chưa đăng nhập thì đá về login.html
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    if (!session) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('welcomeUser').textContent = 'Xin chào, ' + session.fullName;
+    }
+
+    // Đăng xuất
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = 'login.html';
+    });
+
+    const movieGrid = document.getElementById('movieGrid');
+    const statusMsg = document.getElementById('statusMsg');
+    const sectionTitle = document.getElementById('sectionTitle');
+
+    async function fetchMovies(url) {
+      statusMsg.style.display = 'block';
+      statusMsg.textContent = 'Đang tải danh sách phim...';
+      movieGrid.innerHTML = '';
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.results || data.results.length === 0) {
+          statusMsg.textContent = 'Không tìm thấy bộ phim nào phù hợp.';
+          return;
+        }
+
+        statusMsg.style.display = 'none';
+        movieGrid.innerHTML = data.results.map(movie => {
+          const poster = movie.poster_path
+            ? IMG_URL + movie.poster_path
+            : 'https://via.placeholder.com/500x750/1E293B/94A3B8?text=No+Poster';
+          const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
+          const year = movie.release_date ? movie.release_date.slice(0, 4) : 'Đang cập nhật';
+
+          return `
+            <div class="movie-card">
+              <div class="poster-wrap">
+                <img src="${poster}" alt="${movie.title}" loading="lazy" />
+                <span class="rating-badge">★ ${rating}</span>
+              </div>
+              <div class="movie-info">
+                <div class="movie-title">${movie.title}</div>
+                <div class="movie-meta">Năm phát hành: ${year}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        statusMsg.textContent = 'Lỗi kết nối API phim. Vui lòng kiểm tra mạng và thử lại.';
+      }
+    }
+
+    // Chuyển danh mục phim
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sectionTitle.textContent = btn.dataset.title;
+        fetchMovies(`${BASE_URL}/movie/${btn.dataset.category}?api_key=${API_KEY}&language=vi-VN&page=1`);
+      });
+    });
+
+    // Tìm kiếm phim
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      sectionTitle.textContent = `Kết quả tìm kiếm: "${query}"`;
+      fetchMovies(`${BASE_URL}/search/movie?api_key=${API_KEY}&language=vi-VN&query=${encodeURIComponent(query)}`);
+    });
+
+    // Tải phim phổ biến mặc định khi vào trang
+    fetchMovies(`${BASE_URL}/movie/popular?api_key=${API_KEY}&language=vi-VN&page=1`);
+  </script>
+</body>
+</html>
