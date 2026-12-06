@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <form id="login-form">
+        <p>Đăng nhập tài khoản mua vé xem phim</p>
+        <div class="form-group">
+            <label for="email">Địa chỉ email:</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+            <label for="matkhau">Mật khẩu:</label>
+            <input type="password" id="matkhau" name="matkhau" autocomplete="current-password" required>
+        </div>    
+        <p class="form-message" id="form-message" role="alert"></p>
+        <button type="button" id="button-h1" onclick="window.location.href='register.html'">Chưa có tài khoản?</button>
+        <button type="submit" id="button">Đăng nhập</button>
+    </form>
+    <script src="xulydulieulogin.js"></script>
+</body>
+</html>
